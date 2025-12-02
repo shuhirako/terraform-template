@@ -1,0 +1,85 @@
+# Staging Environment Configuration
+
+project_name = "myproject"
+environment  = "staging"
+aws_region   = "ap-northeast-1"
+
+# VPC Configuration
+vpc_cidr           = "172.16.0.0/16"
+availability_zones = ["ap-northeast-1a", "ap-northeast-1c"]
+
+# SSH Access Configuration
+# Add CIDR blocks that are allowed to SSH into EC2 instances
+# Example: ssh_allowed_cidrs = ["203.0.113.0/24", "198.51.100.0/24"]
+ssh_allowed_cidrs = []
+
+# ALB Configuration
+enable_deletion_protection = false
+health_check_matcher       = "200"
+
+# Bastion Configuration
+bastion_instance_type = "t3.micro"
+bastion_enable_eip    = true
+
+# EC2 Configuration
+instance_count = 2
+instance_type  = "t3.micro"
+key_pair_name  = "your-staging-key-pair"
+
+# RDS Configuration
+db_instance_class       = "db.t3.micro"
+db_name                = "appdb"
+db_username            = "admin"
+db_password            = "your-secure-staging-password"
+backup_retention_period = 7
+skip_final_snapshot    = true
+
+# ElastiCache Configuration
+cache_node_type = "cache.t3.micro"
+cache_num_nodes = 1
+
+# Route53 Configuration
+# Public Hosted Zone ID (for internet-facing records)
+public_hosted_zone_id = ""  # e.g., "Z1234567890ABC"
+
+# Private Hosted Zone ID (for VPC internal records)
+private_hosted_zone_id = ""  # e.g., "Z0987654321XYZ"
+
+# Domain names (leave empty to skip)
+alb_domain_name         = ""  # e.g., "app.example.com"
+bastion_domain_name     = ""  # e.g., "bastion.example.com"
+rds_domain_name         = ""  # e.g., "db.internal"
+elasticache_domain_name = ""  # e.g., "cache.internal"
+
+# ECS Configuration
+ecs_task_cpu                 = "256"
+ecs_task_memory              = "512"
+ecs_container_name           = "api"
+ecs_container_image          = "nginx:latest"  # Replace with your API container image
+ecs_container_port           = 8080
+ecs_desired_count            = 2
+ecs_log_retention_days       = 7
+ecs_enable_container_insights = true
+
+# ECS Environment Variables (optional)
+# ecs_environment_variables = [
+#   {
+#     name  = "ENV"
+#     value = "staging"
+#   },
+#   {
+#     name  = "LOG_LEVEL"
+#     value = "info"
+#   }
+# ]
+
+# ECS Health Check Command (optional)
+# ecs_health_check_command = "CMD-SHELL, curl -f http://localhost:8080/health || exit 1"
+
+# API Target Group Configuration
+api_path_pattern                      = "/api/*"
+api_health_check_path                 = "/api/health"
+api_health_check_healthy_threshold    = 2
+api_health_check_unhealthy_threshold  = 2
+api_health_check_timeout              = 5
+api_health_check_interval             = 30
